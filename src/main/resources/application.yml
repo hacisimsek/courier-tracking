@@ -1,0 +1,29 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: courier-tracking
+  jackson:
+    default-property-inclusion: non_null
+
+# Domain configuration — kept externalized so business rules are tunable
+# without code changes (radius and re-entry window from the case).
+geofence:
+  radius-meters: 100
+  reentry-window-seconds: 60
+  stores-resource: classpath:stores.json
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  level:
+    com.migros.couriertracking: INFO
